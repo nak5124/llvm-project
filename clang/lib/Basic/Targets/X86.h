@@ -1002,6 +1002,13 @@ public:
     LongDoubleFormat = &llvm::APFloat::IEEEdouble();
     HasFloat128 = true;
   }
+
+  void getTargetDefines(const LangOptions &Opts,
+                        MacroBuilder &Builder) const override {
+    WindowsX86_64TargetInfo::getTargetDefines(Opts, Builder);
+    Builder.defineMacro("_M_X64", "100");
+    Builder.defineMacro("_M_AMD64", "100");
+  }
 };
 
 // x86-64 Cygwin target
