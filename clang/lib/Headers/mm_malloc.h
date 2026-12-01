@@ -39,9 +39,7 @@ _mm_malloc(size_t __size, size_t __align) {
     __align = sizeof(void *);
 
   void *__mallocedMemory;
-#if defined(__MINGW32__)
-  __mallocedMemory = __mingw_aligned_malloc(__size, __align);
-#elif defined(_WIN32)
+#if defined(_WIN32)
   __mallocedMemory = _aligned_malloc(__size, __align);
 #else
   if (posix_memalign(&__mallocedMemory, __align, __size))
@@ -54,9 +52,7 @@ _mm_malloc(size_t __size, size_t __align) {
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
 _mm_free(void *__p)
 {
-#if defined(__MINGW32__)
-  __mingw_aligned_free(__p);
-#elif defined(_WIN32)
+#if defined(_WIN32)
   _aligned_free(__p);
 #else
   free(__p);
