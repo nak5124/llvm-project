@@ -555,13 +555,15 @@ toolchains::MinGW::MinGW(const Driver &D, const llvm::Triple &Triple,
   getFilePaths().push_back(
       (Base + SubdirName + llvm::sys::path::get_separator() + "mingw/lib").str());
 
-  // Only include <base>/lib if we're not cross compiling (not even for
+  // Include <base>/local/lib and <base>/lib if we're not cross compiling (not even for
   // windows->windows to a different arch), or if the sysroot has been set
   // (where we presume the user has pointed it at an arch specific
   // subdirectory).
   if (!::isCrossCompiling(getTriple(), /*RequireArchMatch=*/true) ||
-      getDriver().SysRoot.size())
+      getDriver().SysRoot.size()) {
+    getFilePaths().push_back(Base + "local/lib");
     getFilePaths().push_back(Base + "lib");
+  }
 
   loadMultilibsFromYAML(Args, D);
 
@@ -743,13 +745,15 @@ void toolchains::MinGW::AddClangSystemIncludeArgs(const ArgList &DriverArgs,
   addSystemInclude(DriverArgs, CC1Args,
                    Base + SubdirName + llvm::sys::path::get_separator() + "usr/include");
 
-  // Only include <base>/include if we're not cross compiling (but do allow it
+  // Include <base>/local/include and <base>/include if we're not cross compiling (but do allow it
   // if we're on Windows and building for Windows on another architecture),
   // or if the sysroot has been set (where we presume the user has pointed it
   // at an arch specific subdirectory).
   if (!::isCrossCompiling(getTriple(), /*RequireArchMatch=*/false) ||
-      getDriver().SysRoot.size())
+      getDriver().SysRoot.size()) {
+    addSystemInclude(DriverArgs, CC1Args, Base + "local/include");
     addSystemInclude(DriverArgs, CC1Args, Base + "include");
+  }
 }
 
 void toolchains::MinGW::addClangTargetOptions(
