@@ -142,6 +142,8 @@ static void addMinGWDefines(const llvm::Triple &Triple, const LangOptions &Opts,
     DefineStd(Builder, "WIN64", Opts);
     Builder.defineMacro("__MINGW64__");
   }
+  Builder.defineMacro("_UCRT");
+  Builder.defineMacro("__MSVCRT_VERSION__", "0xE00");
   Builder.defineMacro("__MSVCRT__");
   Builder.defineMacro("__MINGW32__");
   addCygMingDefines(Opts, Builder);
