@@ -17,7 +17,7 @@
 #undef NULL
 
 #ifdef __cplusplus
-#if !defined(__MINGW32__) && !defined(_MSC_VER)
+#ifndef _MSC_VER
 #define NULL __null
 #else
 #define NULL 0
