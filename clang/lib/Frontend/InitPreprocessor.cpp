@@ -309,6 +309,12 @@ static void DefineFastIntType(const LangOptions &LangOpts, unsigned TypeWidth,
   TargetInfo::IntType Ty = TI.getLeastIntTypeByWidth(TypeWidth, IsSigned);
   if (Ty == TargetInfo::NoInt)
     return;
+#ifdef __MINGW32__
+  if (Ty == TargetInfo::SignedShort)
+    Ty = TargetInfo::SignedInt;
+  if (Ty == TargetInfo::UnsignedShort)
+    Ty = TargetInfo::UnsignedInt;
+#endif
 
   const char *Prefix = IsSigned ? "__INT_FAST" : "__UINT_FAST";
   DefineType(Prefix + Twine(TypeWidth) + "_TYPE__", Ty, Builder);
