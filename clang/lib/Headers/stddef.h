@@ -136,4 +136,8 @@ __WINT_TYPE__ directly; accommodate both by requiring __need_wint_t */
 #undef __need_wint_t
 #endif /* __need_wint_t */
 
+#if defined(__MINGW32__) && __has_include_next(<stddef.h>) && defined(_UINTPTR_T)
+#include_next <stddef.h>
+#endif
+
 #endif /* __MVS__ */
