@@ -10,3 +10,7 @@
 #ifndef __STDDEF_H
 #define __STDDEF_H
 #endif
+
+#if (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L)
+# define __STDC_VERSION_STDDEF_H__ 202311L
+#endif
