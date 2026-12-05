@@ -147,6 +147,10 @@ static void addMinGWDefines(const llvm::Triple &Triple, const LangOptions &Opts,
   Builder.defineMacro("__MSVCRT__");
   Builder.defineMacro("__MINGW32__");
   addCygMingDefines(Opts, Builder);
+  Builder.defineMacro("_MT");
+  Builder.defineMacro("_DLL");
+  if (Opts.MicrosoftExt)
+    Builder.defineMacro("_MSC_EXTENSIONS");
 }
 
 static void addVisualCDefines(const LangOptions &Opts, MacroBuilder &Builder) {
